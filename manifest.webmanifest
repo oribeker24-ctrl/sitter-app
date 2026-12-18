@@ -1,0 +1,14 @@
+{
+  "name": "הבייביסיטר של אלמה",
+  "short_name": "אלמה",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FBF6F0",
+  "theme_color": "#E06B52",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

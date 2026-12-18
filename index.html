@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18151B" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אלמה">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>הבייביסיטר של אלמה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6F0;--card:#FFFFFF;--ink:#2B2330;--muted:#7A6F7D;--line:#EFE6DC;
+  --accent:#E06B52;--accent-ink:#FFFFFF;--accent-soft:#FCE6DF;
+  --green:#2F8A63;--green-soft:#E1F2EA;--amber:#A86F0E;--amber-soft:#FBF0D9;
+  --blue:#4A6FA5;--blue-soft:#E4ECF7;--red:#C2413A;--red-soft:#FBE3E1;--lilac:#7B5EA7;--lilac-soft:#EFE7FA;
+  --shadow:0 1px 2px rgba(60,40,30,.05),0 6px 18px rgba(60,40,30,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#18151B;--card:#231F27;--ink:#F3EDF1;--muted:#A69CA9;--line:#332C37;
+  --accent:#F0866C;--accent-ink:#1D1410;--accent-soft:#3B2622;
+  --green:#6FCB9F;--green-soft:#1E3329;--amber:#E7B45A;--amber-soft:#382D18;
+  --blue:#8FB0E0;--blue-soft:#1F2A3A;--red:#F08A83;--red-soft:#3A2020;--lilac:#BBA2E6;--lilac-soft:#2C2438;
+  --shadow:none;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Rubik',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.4}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;justify-content:space-between;max-width:592px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo{width:38px;height:38px;border-radius:13px;background:var(--accent);display:grid;place-items:center;color:#fff}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);width:42px;height:42px;border-radius:13px;display:grid;place-items:center;cursor:pointer}
+main{padding:4px 16px 24px;max-width:592px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;max-width:140px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:12px;cursor:pointer}
+nav button.on{color:var(--accent);font-weight:600}
+h1{font-size:27px;margin:6px 0 2px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 18px}
+h2{font-size:17px;margin:24px 0 10px;display:flex;justify-content:space-between;align-items:center}
+h2 small{font-size:13px;color:var(--muted);font-weight:400}
+.card{background:var(--card);border-radius:20px;padding:6px 16px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:12px}
+.card.pad{padding:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat{border-radius:20px;padding:16px;cursor:pointer}
+.stat .l{font-size:13px;font-weight:500}
+.stat .n{font-size:27px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
+.stat .s{font-size:12px;opacity:.85;margin-top:2px}
+.stat.owed{background:var(--accent-soft);color:var(--accent)}
+.stat.earned{background:var(--green-soft);color:var(--green)}
+.next{display:flex;gap:14px;align-items:center}
+.next .when{background:var(--lilac-soft);color:var(--lilac);border-radius:16px;padding:10px 12px;text-align:center;min-width:72px}
+.next .when b{display:block;font-size:20px}
+.btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:48px;text-decoration:none}
+.btn.block{width:100%}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.btn.green{background:var(--green);color:#fff}
+.btn.danger{background:transparent;color:var(--red);border:1px solid var(--red-soft)}
+.btn.wa{background:#25D366;color:#06371C}
+.btn.sm{min-height:40px;padding:8px 12px;font-size:14px;border-radius:12px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border-bottom:0}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+.c0{background:var(--accent-soft);color:var(--accent)}.c1{background:var(--blue-soft);color:var(--blue)}.c2{background:var(--green-soft);color:var(--green)}.c3{background:var(--lilac-soft);color:var(--lilac)}.c4{background:var(--amber-soft);color:var(--amber)}
+.grow{flex:1;min-width:0}
+.t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m{color:var(--muted);font-size:14px;margin-top:2px}
+.end{text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.amt{font-weight:700}
+.chip{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.paid{background:var(--green-soft);color:var(--green)}
+.chip.unpaid{background:var(--amber-soft);color:var(--amber)}
+.chip.future{background:var(--blue-soft);color:var(--blue)}
+.empty{text-align:center;color:var(--muted);padding:26px 12px}
+.empty .big{font-size:40px;margin-bottom:6px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;gap:2px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:14px;padding:9px 4px;border-radius:10px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.owe{display:flex;align-items:center;gap:12px}
+.owe-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.nudge{display:flex;gap:12px;align-items:center;background:var(--amber-soft);color:var(--amber);border-radius:18px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.nudge .grow b{display:block;font-size:15px}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(20,12,16,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--bg);width:100%;max-width:592px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease-out;overscroll-behavior:contain}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 8px}
+.sheet h3{margin:4px 0 12px;font-size:21px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{border:0;background:var(--card);width:38px;height:38px;border-radius:12px;color:var(--muted);font-size:17px;cursor:pointer;flex:none}
+label{display:block;font-size:14px;font-weight:500;color:var(--muted);margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+input[type=date],input[type=time]{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{font-size:13px;font-weight:600;color:var(--muted);margin:22px 0 4px;letter-spacing:.2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px;margin-top:10px;position:relative}
+.box .rm{position:absolute;top:10px;left:10px;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:4px}
+.warn{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.alert{background:var(--red-soft);color:var(--red);border-radius:10px;padding:5px 10px;font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center;margin-top:6px}
+.preview{display:flex;justify-content:space-between;align-items:center;background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:14px;margin-top:14px;font-weight:600}
+.preview b{font-size:22px}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions .btn{flex:1}
+.call{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.call:last-child{border:0}
+.round{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);flex:none;text-decoration:none}
+.round.wa{background:#25D36622;color:#1a9e4b}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:8px}
+.kid .t{font-size:17px}
+.note{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.toast{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:16px;right:16px;margin:0 auto;max-width:420px;text-align:center;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;z-index:40;font-size:15px;animation:fade .2s}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:600;color:var(--ink);font-size:16px}
+.check input{width:24px;height:24px;min-height:0;accent-color:var(--green)}
+.monthnav{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}
+.monthnav b{font-size:17px}
+.monthnav button{border:1px solid var(--line);background:var(--card);border-radius:12px;width:42px;height:42px;color:var(--ink);font-size:18px;cursor:pointer}
+.monthnav button:disabled{opacity:.35}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mstats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.mstats b{display:block;font-size:20px}
+.mstats span{font-size:12px;color:var(--muted)}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.methods button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;font:inherit;font-weight:600;cursor:pointer}
+.muted{color:var(--muted);font-size:14px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" id="logo"></span><span id="brandName">אלמה</span></div>
+  <button class="iconbtn" data-act="settings" aria-label="הגדרות וגיבוי" id="gear"></button>
+</header>
+<main id="view"></main>
+<nav id="nav"></nav>
+
+<script>
+/* ---------- נתונים ---------- */
+const KEY = 'alma-sitter-v1';
+const METHODS = ['ביט', 'פייבוקס', 'מזומן', 'העברה בנקאית'];
+let S = load();
+
+function blank() {
+  return { families: [], shifts: [], settings: { name: 'אלמה', payNote: 'אפשר להעביר בביט 🙏', lastBackup: null } };
+}
+function norm(d) {
+  const b = blank();
+  return {
+    families: Array.isArray(d && d.families) ? d.families : [],
+    shifts: Array.isArray(d && d.shifts) ? d.shifts : [],
+    settings: Object.assign(b.settings, (d && d.settings) || {})
+  };
+}
+function load() {
+  try { const r = localStorage.getItem(KEY); if (r) return norm(JSON.parse(r)); } catch (e) {}
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch (e) { toast('לא הצלחתי לשמור! כדאי לגבות עכשיו מההגדרות'); }
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+
+/* ---------- עזרים ---------- */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const todayISO = () => isoOf(new Date());
+const fam = id => S.families.find(f => f.id === id);
+const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
+function hoursOf(s) { let d = mins(s.end) - mins(s.start); if (d <= 0) d += 1440; return d / 60; }
+const amountOf = s => Math.round(hoursOf(s) * (Number(s.rate) || 0) * 100) / 100;
+const startMs = s => new Date(s.date + 'T' + s.start).getTime();
+const endMs = s => startMs(s) + hoursOf(s) * 3600000;
+const isFuture = s => endMs(s) > Date.now();
+const status = s => s.paid ? 'paid' : isFuture(s) ? 'future' : 'unpaid';
+const STATUS_LBL = { paid: 'שולם', unpaid: 'לא שולם', future: 'מתוכנן' };
+const money = n => '₪' + (Math.round(n * 100) / 100).toLocaleString('he-IL', { maximumFractionDigits: 2 });
+const nights = n => n === 1 ? 'ערב אחד' : n + ' ערבים';
+const fmtH = h => String(Number(h.toFixed(2)));
+const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric' });
+const tr = s => `<span dir="ltr">${s.start}–${s.end}</span>`;
+const sum = list => list.reduce((a, s) => a + amountOf(s), 0);
+const byStart = (a, b) => startMs(a) - startMs(b);
+const famIdx = f => Math.max(0, S.families.indexOf(f)) % 5;
+function initial(f) { if (!f) return '?'; const n = f.name.replace(/^משפחת\s+/, '').trim(); return esc(n.charAt(0) || '?'); }
+const avatar = f => `<div class="av c${famIdx(f)}">${initial(f)}</div>`;
+function phoneDigits(p) { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '972' + d.slice(1); return d; }
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ---------- אייקונים ---------- */
+const ic = (p, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3.3 4 1.9 4.5 4.5"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+  chat: '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  alert: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  check: '<path d="M4 12.5 9.5 18 20 6"/>',
+  save: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>'
+};
+document.getElementById('logo').innerHTML = ic(I.moon, 20);
+document.getElementById('gear').innerHTML = ic(I.gear, 20);
+
+/* ---------- ניווט ---------- */
+let tab = 'home', shiftFilter = 'all', monthOff = 0;
+const TABS = [['home', 'בית', I.home], ['shifts', 'משמרות', I.cal], ['families', 'משפחות', I.users], ['money', 'כסף', I.wallet]];
+document.getElementById('nav').innerHTML = TABS.map(([k, l, p]) => `<button data-act="tab" data-tab="${k}">${ic(p)}<span>${l}</span></button>`).join('');
+
+function render() {
+  document.getElementById('brandName').textContent = S.settings.name || 'אלמה';
+  document.querySelectorAll('nav button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+  document.getElementById('view').innerHTML = ({ home: vHome, shifts: vShifts, families: vFamilies, money: vMoney })[tab]();
+}
+
+/* ---------- שורת משמרת ---------- */
+function shiftRow(s) {
+  const f = fam(s.familyId), st = status(s);
+  return `<div class="row" data-act="editShift" data-id="${s.id}">${avatar(f)}
+    <div class="grow"><div class="t">${esc(f ? f.name : 'משפחה שנמחקה')}</div>
+    <div class="m">${fmtDate(s.date)} · ${tr(s)} · ${fmtH(hoursOf(s))} ש׳</div></div>
+    <div class="end"><span class="amt">${money(amountOf(s))}</span><span class="chip ${st}">${STATUS_LBL[st]}</span></div></div>`;
+}
+
+/* ---------- בית ---------- */
+function vHome() {
+  const h = new Date().getHours();
+  const greet = h < 5 ? 'לילה טוב' : h < 12 ? 'בוקר טוב' : h < 17 ? 'צהריים טובים' : 'ערב טוב';
+  const today = new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' });
+  let html = `<h1>${greet}, ${esc(S.settings.name)} ✨</h1><p class="sub">${today}</p>`;
+  if (!S.families.length) {
+    return html + `<div class="card pad empty"><div class="big">👶</div><b>בואי נתחיל!</b>
+      <p>קודם מוסיפים את המשפחות שאת עובדת אצלן, ואז כל ערב רושמים משמרת והאפליקציה מחשבת כמה מגיע לך.</p>
+      <button class="btn block" data-act="addFamily">${ic(I.plus, 20)} הוספת משפחה ראשונה</button></div>`;
+  }
+  const unpaid = S.shifts.filter(s => status(s) === 'unpaid');
+  const ym = todayISO().slice(0, 7);
+  const month = S.shifts.filter(s => s.date.slice(0, 7) === ym && !isFuture(s));
+  html += `<div class="stats">
+    <div class="stat owed" data-act="tab" data-tab="money"><div class="l">מחכה לתשלום</div><div class="n">${money(sum(unpaid))}</div><div class="s">${unpaid.length ? (unpaid.length === 1 ? 'ערב אחד פתוח' : unpaid.length + ' ערבים פתוחים') : 'הכול שולם 🎉'}</div></div>
+    <div class="stat earned" data-act="tab" data-tab="money"><div class="l">הרווחת החודש</div><div class="n">${money(sum(month))}</div><div class="s">${nights(month.length)}</div></div>
+  </div>`;
+  const hasData = S.shifts.length > 0;
+  const days = S.settings.lastBackup ? (Date.now() - new Date(S.settings.lastBackup + 'T12:00')) / 864e5 : Infinity;
+  if (hasData && days > 14) {
+    html += `<div class="nudge">${ic(I.save)}<div class="grow"><b>כדאי לגבות</b>${S.settings.lastBackup ? 'עברו יותר משבועיים מהגיבוי האחרון' : 'עוד לא גיבית את הנתונים אף פעם'}</div><button class="btn sm soft" data-act="backup">גיבוי</button></div>`;
+  }
+  const up = S.shifts.filter(isFuture).sort(byStart);
+  if (up.length) {
+    const n = up[0], f = fam(n.familyId);
+    const d = new Date(n.date + 'T12:00');
+    const isToday = n.date === todayISO();
+    html += `<h2>הערב הבא</h2><div class="card pad next" data-act="editShift" data-id="${n.id}" style="cursor:pointer">
+      <div class="when"><span class="muted" style="color:inherit">${isToday ? 'היום' : d.toLocaleDateString('he-IL', { weekday: 'short' })}</span><b>${d.getDate()}.${d.getMonth() + 1}</b></div>
+      <div class="grow"><div class="t">${esc(f ? f.name : '')}</div><div class="m">${tr(n)} · ${fmtH(hoursOf(n))} שעות · ${money(amountOf(n))}</div>
+      ${kidAlerts(f)}</div></div>`;
+  }
+  html += `<button class="btn block" data-act="addShift" style="margin-top:6px">${ic(I.plus, 20)} רישום משמרת</button>`;
+  const recent = S.shifts.filter(s => !isFuture(s)).sort((a, b) => byStart(b, a)).slice(0, 4);
+  if (recent.length) html += `<h2>אחרונות <small data-act="tab" data-tab="shifts" style="cursor:pointer">לכל המשמרות ←</small></h2><div class="card">${recent.map(shiftRow).join('')}</div>`;
+  return html;
+}
+function kidAlerts(f) {
+  if (!f) return '';
+  const a = (f.kids || []).filter(k => k.allergies && k.allergies.trim());
+  return a.map(k => `<div class="alert">${ic(I.alert, 16)} ${esc(k.name)}: ${esc(k.allergies)}</div>`).join(' ');
+}
+
+/* ---------- משמרות ---------- */
+function vShifts() {
+  let html = `<h1>משמרות</h1><p class="sub">כל הערבים, מה שהיה ומה שמתוכנן</p>
+    <button class="btn block" data-act="addShift" style="margin-bottom:14px">${ic(I.plus, 20)} רישום משמרת</button>`;
+  const F = [['all', 'הכול'], ['future', 'מתוכנן'], ['unpaid', 'לא שולם'], ['paid', 'שולם']];
+  html += `<div class="seg">${F.map(([k, l]) => `<button data-act="filter" data-f="${k}" class="${shiftFilter === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  let list = S.shifts.filter(s => shiftFilter === 'all' || status(s) === shiftFilter);
+  if (!list.length) return html + `<div class="card pad empty"><div class="big">🗓️</div>${S.shifts.length ? 'אין משמרות בסינון הזה' : 'עוד לא נרשמו משמרות'}</div>`;
+  const fut = list.filter(isFuture).sort(byStart), past = list.filter(s => !isFuture(s)).sort((a, b) => byStart(b, a));
+  if (fut.length) html += `<h2>מתוכנן</h2><div class="card">${fut.map(shiftRow).join('')}</div>`;
+  if (past.length) html += `<h2>היה</h2><div class="card">${past.map(shiftRow).join('')}</div>`;
+  return html;
+}
+
+function shiftSheet(id, famId) {
+  if (!S.families.length) { toast('קודם מוסיפים משפחה'); return familyForm(); }
+  const editing = id ? S.shifts.find(x => x.id === id) : null;
+  const fid = famId || (editing && editing.familyId) || S.families[0].id;
+  const s = editing || { familyId: fid, date: todayISO(), start: '19:00', end: '23:00', rate: (fam(fid) || {}).rate || '', paid: false, method: 'ביט', note: '' };
+  const body = `<form id="sf" novalidate>
+    <label for="sf-f">משפחה</label>
+    <select id="sf-f" name="familyId">${S.families.map(f => `<option value="${f.id}" ${f.id === s.familyId ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select>
+    <label for="sf-d">תאריך</label><input id="sf-d" type="date" name="date" value="${esc(s.date)}" required>
+    <div class="two"><div><label for="sf-s">משעה</label><input id="sf-s" type="time" name="start" value="${esc(s.start)}" required></div>
+    <div><label for="sf-e">עד שעה</label><input id="sf-e" type="time" name="end" value="${esc(s.end)}" required></div></div>
+    <label for="sf-r">תעריף לשעה (₪)</label><input id="sf-r" type="number" inputmode="decimal" min="0" step="any" name="rate" value="${esc(s.rate)}" placeholder="למשל 45" required>
+    <div class="preview"><span id="pvH"></span><b id="pvA"></b></div>
+    <div id="conf"></div>
+    <label class="check"><input type="checkbox" name="paid" ${s.paid ? 'checked' : ''}> קיבלתי את הכסף</label>
+    <div id="mw"><label for="sf-m">איך שילמו?</label><select id="sf-m" name="method">${METHODS.map(m => `<option ${m === (s.method || 'ביט') ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+    <label for="sf-n">הערה (לא חובה)</label><input id="sf-n" name="note" value="${esc(s.note)}" placeholder="למשל: כולל איסוף מהגן">
+    <div class="actions"><button class="btn" type="submit">${ic(I.check, 20)} שמירה</button>
+    ${editing ? `<button type="button" class="btn danger" data-act="delShift" data-id="${editing.id}">מחיקה</button>` : ''}</div>
+  </form>`;
+  openSheet(editing ? 'עריכת משמרת' : 'משמרת חדשה', body, sh => {
+    const fm = sh.querySelector('#sf');
+    const upd = () => {
+      const v = Object.fromEntries(new FormData(fm));
+      const ok = v.date && v.start && v.end;
+      const tmp = { ...v };
+      sh.querySelector('#pvH').textContent = ok ? `${fmtH(hoursOf(tmp))} שעות × ${money(Number(v.rate) || 0)}` : 'משך המשמרת';
+      sh.querySelector('#pvA').textContent = ok ? money(amountOf(tmp)) : '';
+      let conf = '';
+      if (ok) {
+        const a = startMs(tmp), b = endMs(tmp);
+        const clash = S.shifts.filter(x => x.id !== (editing && editing.id) && startMs(x) < b && endMs(x) > a);
+        if (clash.length) conf = `<div class="warn">⚠️ שימי לב: באותן שעות כבר רשום לך ערב אצל ${clash.map(x => esc((fam(x.familyId) || {}).name || '')).join(', ')}</div>`;
+        if (mins(v.end) <= mins(v.start)) conf += `<div class="muted" style="margin-top:8px">המשמרת נגמרת אחרי חצות, החישוב כולל את זה.</div>`;
+      }
+      sh.querySelector('#conf').innerHTML = conf;
+      sh.querySelector('#mw').style.display = fm.paid.checked ? '' : 'none';
+    };
+    fm.familyId.addEventListener('change', () => { const f = fam(fm.familyId.value); if (f && f.rate) fm.rate.value = f.rate; upd(); });
+    fm.addEventListener('input', upd); fm.addEventListener('change', upd); upd();
+    fm.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(fm));
+      if (!v.date || !v.start || !v.end) return toast('חסר תאריך או שעה');
+      if (v.rate === '' || Number(v.rate) < 0) return toast('חסר תעריף לשעה');
+      const rec = { familyId: v.familyId, date: v.date, start: v.start, end: v.end, rate: Number(v.rate), paid: fm.paid.checked, method: fm.paid.checked ? v.method : '', note: v.note.trim() };
+      if (rec.paid && !(editing && editing.paid)) rec.paidDate = todayISO();
+      if (editing) Object.assign(editing, rec); else S.shifts.push({ id: uid(), ...rec });
+      save(); closeSheet(); render(); toast(editing ? 'המשמרת עודכנה' : `נרשם! ${money(amountOf(rec))}`);
+    });
+  });
+}
+
+/* ---------- משפחות ---------- */
+function famOwed(f) { return S.shifts.filter(s => s.familyId === f.id && status(s) === 'unpaid'); }
+function vFamilies() {
+  let html = `<h1>משפחות</h1><p class="sub">כל מה שצריך לדעת על כל בית</p>
+    <button class="btn block" data-act="addFamily" style="margin-bottom:14px">${ic(I.plus, 20)} משפחה חדשה</button>`;
+  if (!S.families.length) return html + `<div class="card pad empty"><div class="big">🏡</div>עוד אין משפחות</div>`;
+  html += `<div class="card">${S.families.map(f => {
+    const kids = (f.kids || []).map(k => k.name).filter(Boolean).join(', ');
+    const owed = sum(famOwed(f));
+    const allergy = (f.kids || []).some(k => k.allergies && k.allergies.trim());
+    return `<div class="row" data-act="family" data-id="${f.id}">${avatar(f)}<div class="grow"><div class="t">${esc(f.name)}</div>
+      <div class="m">${kids ? esc(kids) : 'בלי ילדים רשומים'}${allergy ? ' · ⚠️ אלרגיה' : ''}</div></div>
+      <div class="end">${owed ? `<span class="chip unpaid">חייבים ${money(owed)}</span>` : f.rate ? `<span class="muted">${money(f.rate)}/שעה</span>` : ''}</div></div>`;
+  }).join('')}</div>`;
+  return html;
+}
+
+function familySheet(id) {
+  const f = fam(id); if (!f) return;
+  const owed = famOwed(f);
+  const contacts = [...(f.parents || []).filter(p => p.name || p.phone).map(p => ({ ...p, role: 'הורה' })), ...((f.backup && (f.backup.name || f.backup.phone)) ? [{ ...f.backup, role: 'גיבוי בחירום' }] : [])];
+  const nav = f.address ? `https://waze.com/ul?q=${encodeURIComponent(f.address)}` : '';
+  const body = `
+    ${owed.length ? `<div class="nudge" style="background:var(--accent-soft);color:var(--accent)"><div class="grow"><b>חייבים לך ${money(sum(owed))}</b>${nights(owed.length)} שעוד לא שולמו</div><button class="btn sm wa" data-act="wa" data-id="${f.id}">${ic(I.chat, 18)} תזכורת</button></div>` : ''}
+    <div class="sec">טלפונים</div>
+    <div class="card">${contacts.length ? contacts.map(c => `<div class="call"><div class="grow"><div class="t">${esc(c.name || 'בלי שם')}</div><div class="m">${esc(c.role)} · <span dir="ltr">${esc(c.phone || 'אין מספר')}</span></div></div>
+      ${c.phone ? `<a class="round wa" href="https://wa.me/${phoneDigits(c.phone)}" target="_blank" rel="noopener" aria-label="וואטסאפ ל${esc(c.name)}">${ic(I.chat)}</a><a class="round" href="tel:${esc(String(c.phone).replace(/[^\d+]/g, ''))}" aria-label="להתקשר ל${esc(c.name)}">${ic(I.phone)}</a>` : ''}</div>`).join('') : '<div class="empty">לא נרשמו טלפונים</div>'}</div>
+    ${f.address ? `<div class="sec">כתובת</div><div class="card"><div class="call"><div class="grow"><div class="t">${esc(f.address)}</div>${f.landmark ? `<div class="m">${esc(f.landmark)}</div>` : ''}</div><a class="round" style="background:var(--blue-soft);color:var(--blue)" href="${nav}" target="_blank" rel="noopener" aria-label="ניווט">${ic(I.pin)}</a></div></div>` : ''}
+    <div class="sec">הילדים</div>
+    ${(f.kids || []).filter(k => k.name).map(k => `<div class="kid"><div class="t">${esc(k.name)}${k.age ? ` <span class="muted">· ${esc(k.age)}</span>` : ''}</div>
+      ${k.allergies ? `<div class="alert">${ic(I.alert, 16)} ${esc(k.allergies)}</div>` : ''}${k.notes ? `<div class="m" style="margin-top:6px;white-space:pre-wrap">${esc(k.notes)}</div>` : ''}</div>`).join('') || '<div class="muted">לא נרשמו ילדים</div>'}
+    ${f.notes ? `<div class="sec">חשוב לדעת</div><div class="note">${esc(f.notes)}</div>` : ''}
+    <div class="sec">תעריף</div><div class="muted">${f.rate ? money(f.rate) + ' לשעה' : 'לא נקבע'}</div>
+    <div class="actions"><button class="btn" data-act="addShift" data-fam="${f.id}">${ic(I.plus, 20)} משמרת אצלם</button><button class="btn ghost" data-act="editFamily" data-id="${f.id}">עריכה</button></div>
+    <button class="btn danger block" style="margin-top:10px" data-act="delFamily" data-id="${f.id}">מחיקת המשפחה</button>`;
+  openSheet(f.name, body);
+}
+
+function kidBlock(k = {}) {
+  return `<div class="box kidf"><button type="button" class="rm" data-rm>הסרה ✕</button>
+    <div class="two"><div><label>שם</label><input data-k="name" value="${esc(k.name)}" placeholder="נועה"></div>
+    <div><label>גיל</label><input data-k="age" value="${esc(k.age)}" placeholder="4"></div></div>
+    <label>אלרגיות / תרופות</label><input data-k="allergies" value="${esc(k.allergies)}" placeholder="למשל: בוטנים, אפיפן במגירה">
+    <label>הערות</label><textarea data-k="notes" placeholder="נרדמת עם הדובי, לא אוכלת עגבניות...">${esc(k.notes)}</textarea></div>`;
+}
+function familyForm(id) {
+  const f = id ? fam(id) : null;
+  const d = f || { name: '', rate: '', address: '', landmark: '', parents: [{}, {}], backup: {}, kids: [{}], notes: '' };
+  const P = [0, 1].map(i => (d.parents || [])[i] || {});
+  const B = d.backup || {};
+  const body = `<form id="ff" novalidate>
+    <label for="ff-n">שם המשפחה</label><input id="ff-n" name="name" value="${esc(d.name)}" placeholder="משפחת כהן" required>
+    <label for="ff-r">תעריף לשעה (₪)</label><input id="ff-r" name="rate" type="number" inputmode="decimal" min="0" step="any" value="${esc(d.rate)}" placeholder="למשל 45">
+    <div class="sec">הורים</div>
+    ${P.map((p, i) => `<div class="two"><div><label>הורה ${i + 1}</label><input name="p${i}n" value="${esc(p.name)}" placeholder="שם"></div><div><label>טלפון</label><input name="p${i}p" type="tel" inputmode="tel" dir="ltr" value="${esc(p.phone)}" placeholder="050-0000000"></div></div>`).join('')}
+    <div class="sec">איש קשר לחירום (אם ההורים לא עונים)</div>
+    <div class="two"><div><label>שם</label><input name="bn" value="${esc(B.name)}" placeholder="סבתא רינה / שכנים"></div><div><label>טלפון</label><input name="bp" type="tel" inputmode="tel" dir="ltr" value="${esc(B.phone)}"></div></div>
+    <div class="sec">כתובת</div>
+    <label for="ff-a">כתובת</label><input id="ff-a" name="address" value="${esc(d.address)}" placeholder="רחוב ומספר / משק">
+    <label for="ff-l">איך מגיעים / סימן היכר</label><input id="ff-l" name="landmark" value="${esc(d.landmark)}" placeholder="הבית עם השער הכחול, ליד הבריכה">
+    <div class="sec">ילדים</div>
+    <div id="kids">${(d.kids && d.kids.length ? d.kids : [{}]).map(kidBlock).join('')}</div>
+    <button type="button" class="btn ghost block" id="addKid" style="margin-top:10px">${ic(I.plus, 18)} הוספת ילד/ה</button>
+    <div class="sec">חשוב לדעת</div>
+    <textarea name="notes" placeholder="שעת שינה, איפה המפתח הרזרבי, מה מותר לאכול, כללי הבית...">${esc(d.notes)}</textarea>
+    <div class="actions"><button class="btn" type="submit">${ic(I.check, 20)} שמירה</button></div>
+  </form>`;
+  openSheet(f ? 'עריכת משפחה' : 'משפחה חדשה', body, sh => {
+    const fm = sh.querySelector('#ff');
+    sh.querySelector('#addKid').addEventListener('click', () => { sh.querySelector('#kids').insertAdjacentHTML('beforeend', kidBlock()); });
+    sh.querySelector('#kids').addEventListener('click', e => { if (e.target.closest('[data-rm]')) e.target.closest('.kidf').remove(); });
+    fm.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(fm));
+      if (!v.name.trim()) return toast('חסר שם משפחה');
+      const kids = [...sh.querySelectorAll('.kidf')].map(b => {
+        const k = {}; b.querySelectorAll('[data-k]').forEach(i => k[i.dataset.k] = i.value.trim()); return k;
+      }).filter(k => k.name || k.allergies || k.notes);
+      const rec = {
+        name: v.name.trim(), rate: v.rate === '' ? '' : Number(v.rate), address: v.address.trim(), landmark: v.landmark.trim(),
+        parents: [0, 1].map(i => ({ name: v['p' + i + 'n'].trim(), phone: v['p' + i + 'p'].trim() })),
+        backup: { name: v.bn.trim(), phone: v.bp.trim() }, kids, notes: v.notes.trim()
+      };
+      let fid;
+      if (f) { Object.assign(f, rec); fid = f.id; } else { fid = uid(); S.families.push({ id: fid, ...rec }); }
+      save(); closeSheet(); render(); toast('נשמר');
+      familySheet(fid);
+    });
+  });
+}
+
+/* ---------- כסף ---------- */
+function waText(f, list) {
+  const p = (f.parents || []).find(x => x.name);
+  const lines = list.slice().sort(byStart).map(s => `• ${fmtDate(s.date)}, ${s.start} עד ${s.end} (${fmtH(hoursOf(s))} שעות) – ${money(amountOf(s))}`);
+  return `היי${p ? ' ' + p.name : ''} 😊\nרק מעדכנת לגבי הבייביסיטינג שעוד לא שולם:\n${lines.join('\n')}\n\nסה״כ: ${money(sum(list))}\n${S.settings.payNote ? S.settings.payNote + '\n' : ''}תודה רבה!\n${S.settings.name}`;
+}
+function sendWa(fid) {
+  const f = fam(fid); if (!f) return;
+  const list = famOwed(f); if (!list.length) return toast('אין מה לבקש, הכול שולם');
+  const ph = (f.parents || []).find(x => x.phone);
+  const url = `https://wa.me/${ph ? phoneDigits(ph.phone) : ''}?text=${encodeURIComponent(waText(f, list))}`;
+  window.open(url, '_blank', 'noopener');
+}
+function paySheet(fid) {
+  const f = fam(fid); if (!f) return;
+  const list = famOwed(f);
+  openSheet('קיבלתי תשלום', `<p>${esc(f.name)} · ${nights(list.length)} · <b>${money(sum(list))}</b></p>
+    <div class="muted">איך הם שילמו?</div>
+    <div class="methods">${METHODS.map(m => `<button data-m="${m}">${m}</button>`).join('')}</div>`, sh => {
+    sh.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+      list.forEach(s => { s.paid = true; s.method = b.dataset.m; s.paidDate = todayISO(); });
+      save(); closeSheet(); render(); toast(`סומן כשולם ב${b.dataset.m} 🎉`);
+    }));
+  });
+}
+function vMoney() {
+  let html = `<h1>כסף</h1><p class="sub">מי חייבת לך, ומה הרווחת</p>`;
+  const owing = S.families.map(f => ({ f, list: famOwed(f) })).filter(x => x.list.length).sort((a, b) => sum(b.list) - sum(a.list));
+  html += `<h2>מחכה לתשלום</h2>`;
+  if (!owing.length) html += `<div class="card pad empty"><div class="big">🎉</div>אף אחד לא חייב לך כלום</div>`;
+  owing.forEach(({ f, list }) => {
+    html += `<div class="card pad"><div class="owe">${avatar(f)}<div class="grow"><div class="t">${esc(f.name)}</div><div class="m">${nights(list.length)} · הכי ישן: ${fmtDate(list.slice().sort(byStart)[0].date)}</div></div><div class="amt" style="font-size:20px">${money(sum(list))}</div></div>
+      <div class="owe-actions"><button class="btn sm wa" data-act="wa" data-id="${f.id}">${ic(I.chat, 18)} שליחת בקשה</button><button class="btn sm green" data-act="pay" data-id="${f.id}">${ic(I.check, 18)} קיבלתי</button></div></div>`;
+  });
+  const base = new Date(); base.setDate(1); base.setMonth(base.getMonth() + monthOff);
+  const ym = isoOf(base).slice(0, 7);
+  const ms = S.shifts.filter(s => s.date.slice(0, 7) === ym && !isFuture(s));
+  const hrs = ms.reduce((a, s) => a + hoursOf(s), 0);
+  const paid = sum(ms.filter(s => s.paid));
+  html += `<div class="monthnav"><button data-act="month" data-d="-1" aria-label="חודש קודם">→</button><b>${base.toLocaleDateString('he-IL', { month: 'long', year: 'numeric' })}</b><button data-act="month" data-d="1" aria-label="חודש הבא" ${monthOff >= 0 ? 'disabled' : ''}>←</button></div>
+    <div class="mstats"><div><b>${money(sum(ms))}</b><span>הרווחת</span></div><div><b>${ms.length}</b><span>ערבים</span></div><div><b>${fmtH(hrs)}</b><span>שעות</span></div></div>`;
+  if (ms.length) {
+    const per = S.families.map(f => ({ f, l: ms.filter(s => s.familyId === f.id) })).filter(x => x.l.length).sort((a, b) => sum(b.l) - sum(a.l));
+    html += `<div class="card">${per.map(({ f, l }) => `<div class="row" data-act="family" data-id="${f.id}">${avatar(f)}<div class="grow"><div class="t">${esc(f.name)}</div><div class="m">${nights(l.length)} · ${fmtH(l.reduce((a, s) => a + hoursOf(s), 0))} שעות</div></div><div class="amt">${money(sum(l))}</div></div>`).join('')}</div>
+      <p class="muted">מתוכם כבר התקבל: ${money(paid)}</p>`;
+  } else html += `<div class="card pad empty">אין משמרות בחודש הזה</div>`;
+  return html;
+}
+
+/* ---------- הגדרות וגיבוי ---------- */
+function exportData() {
+  S.settings.lastBackup = todayISO(); save();
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `alma-backup-${todayISO()}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('קובץ הגיבוי נוצר'); render();
+}
+function settingsSheet() {
+  const body = `<form id="stf">
+    <label for="st-n">השם שלך</label><input id="st-n" name="name" value="${esc(S.settings.name)}">
+    <label for="st-p">שורה בסוף בקשת תשלום</label><input id="st-p" name="payNote" value="${esc(S.settings.payNote)}" placeholder="אפשר להעביר בביט 🙏">
+    <div class="actions"><button class="btn" type="submit">שמירה</button></div></form>
+    <div class="sec">גיבוי</div>
+    <div class="card pad"><p style="margin-top:0">כל המידע נשמר רק בטלפון הזה. אם מוחקים את האפליקציה או מנקים את הדפדפן, הוא נמחק. לכן כדאי לשמור קובץ גיבוי פעם בשבועיים, ולשלוח אותו לעצמך (למשל בוואטסאפ או במייל).</p>
+    <p class="muted">גיבוי אחרון: ${S.settings.lastBackup ? fmtDate(S.settings.lastBackup) : 'אף פעם'}</p>
+    <button class="btn block" data-act="backup">${ic(I.save, 20)} שמירת קובץ גיבוי</button>
+    <label class="btn ghost block" style="margin-top:10px;color:var(--ink)">שחזור מקובץ גיבוי<input type="file" accept="application/json,.json" id="restore" hidden></label></div>`;
+  openSheet('הגדרות', body, sh => {
+    sh.querySelector('#stf').addEventListener('submit', e => {
+      e.preventDefault(); const v = Object.fromEntries(new FormData(e.target));
+      S.settings.name = v.name.trim() || 'אלמה'; S.settings.payNote = v.payNote.trim();
+      save(); closeSheet(); render(); toast('נשמר');
+    });
+    sh.querySelector('#restore').addEventListener('change', async e => {
+      const file = e.target.files[0]; if (!file) return;
+      try {
+        const d = JSON.parse(await file.text());
+        if (!Array.isArray(d.families) || !Array.isArray(d.shifts)) throw 0;
+        if (!confirm(`לשחזר ${d.families.length} משפחות ו-${d.shifts.length} משמרות? המידע הנוכחי בטלפון יוחלף.`)) return;
+        S = norm(d); save(); closeSheet(); render(); toast('השחזור הצליח');
+      } catch (err) { toast('הקובץ הזה לא נראה כמו גיבוי של האפליקציה'); }
+    });
+  });
+}
+
+/* ---------- חלון תחתון ---------- */
+function openSheet(title, body, mount) {
+  closeSheet();
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"></div><h3><span>${esc(title)}</span><button class="x" data-act="close" aria-label="סגירה">✕</button></h3>${body}</div>`;
+  ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+  document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+  if (mount) mount(ov.querySelector('.sheet'));
+}
+function closeSheet() { document.querySelectorAll('.ov').forEach(o => o.remove()); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------- לחיצות ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const { act, id } = el.dataset;
+  switch (act) {
+    case 'tab': closeSheet(); tab = el.dataset.tab; render(); window.scrollTo(0, 0); break;
+    case 'close': closeSheet(); break;
+    case 'addShift': shiftSheet(null, el.dataset.fam); break;
+    case 'editShift': shiftSheet(id); break;
+    case 'addFamily': familyForm(); break;
+    case 'family': familySheet(id); break;
+    case 'editFamily': familyForm(id); break;
+    case 'wa': sendWa(id); break;
+    case 'pay': paySheet(id); break;
+    case 'settings': settingsSheet(); break;
+    case 'backup': exportData(); break;
+    case 'filter': shiftFilter = el.dataset.f; render(); break;
+    case 'month': monthOff = Math.min(0, monthOff + Number(el.dataset.d)); render(); break;
+    case 'delShift':
+      if (confirm('למחוק את המשמרת?')) { S.shifts = S.shifts.filter(s => s.id !== id); save(); closeSheet(); render(); toast('נמחק'); }
+      break;
+    case 'delFamily': {
+      const f = fam(id); const n = S.shifts.filter(s => s.familyId === id).length;
+      if (confirm(`למחוק את ${f.name}?${n ? ` גם ${n} המשמרות שלהם יימחקו.` : ''} אי אפשר לבטל.`)) {
+        S.families = S.families.filter(x => x.id !== id); S.shifts = S.shifts.filter(s => s.familyId !== id);
+        save(); closeSheet(); render(); toast('נמחק');
+      }
+      break;
+    }
+  }
+});
+
+render();
+</script>
+</body>
+</html>
